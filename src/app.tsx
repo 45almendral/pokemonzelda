@@ -86,7 +86,7 @@ IMGS["swsh10-40"] = "images/cards/swsh10-40.webp";
 IMGS["swsh7-31"] = "images/cards/swsh7-31.webp";
 IMGS["cel25-7"] = "images/cards/cel25-7.webp";
 IMGS["swsh8-157"] = "images/cards/swsh8-157.webp";
-IMGS["swsh10-82"] = "images/cards/swsh10-82.webp";
+IMGS["swsh10-84"] = "images/cards/swsh10-84.webp";
 IMGS["swsh10-99"] = "images/cards/swsh10-99.webp";
 IMGS["swsh2-113"] = "images/cards/swsh2-113.webp";
 IMGS["swsh11-136"] = "images/cards/swsh11-136.webp";
@@ -119,7 +119,7 @@ const DECK_CARDS: Record<string, [string, string][]> = {
   "Arceus Crobat": [["Arceus VSTAR", "swsh9-123"], ["Crobat V", "swsh3-104"]],
   "Origin Palkia Suicune": [["Origin Forme Palkia VSTAR", "swsh10-40"], ["Suicune V", "swsh7-31"]],
   "Arceus Pikachu Gengar Crobat": [["Arceus VSTAR", "swsh9-123"], ["Flying Pikachu VMAX", "cel25-7"], ["Gengar VMAX", "swsh8-157"]],
-  "Arceus Pikachu Decidueye": [["Arceus VSTAR", "swsh9-123"], ["Flying Pikachu VMAX", "cel25-7"], ["Hisuian Decidueye", "swsh10-82"]],
+  "Arceus Pikachu Decidueye": [["Arceus VSTAR", "swsh9-123"], ["Flying Pikachu VMAX", "cel25-7"], ["Decidueye VSTAR", "swsh10-84"]],
   "Darkrai Weezing": [["Darkrai VSTAR", "swsh10-99"], ["Galarian Weezing", "swsh2-113"]],
   "Lugia Archeops": [["Lugia VSTAR", "swsh12-139"], ["Archeops", "swsh12-147"]],
   "Arceus Goodra Duraludon": [["Arceus VSTAR", "swsh9-123"], ["Hisuian Goodra VSTAR", "swsh11-136"], ["Duraludon VMAX", "swsh7-123"]],
