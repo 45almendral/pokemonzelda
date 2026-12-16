@@ -161,6 +161,7 @@ const PHOTOS: [string, string, string][] = [
   ["images/photos/IMG_5507.webp", "São Paulo LAIC", "Nov 21, 2025"],
   ["images/photos/IMG_0217.webp", "Worlds 2026, San Francisco", "Aug 28, 2026"],
   ["images/photos/IMG_0250.webp", "Worlds 2026, San Francisco", "Aug 30, 2026"],
+  ["images/photos/IMG_0874.webp", "Puebla Regional, Top 8", "Oct 2026"],
 ];
 function PhotoGallery() {
   const t = useGrokTheme();
@@ -376,19 +377,17 @@ function Pics(p: { list: [string, string, string][]; cls: string }) {
     </div>
   );
 }
-const TILES: [string, string, boolean][] = [["63", "events", true], ["4.5", "seasons", true], ["~420", "hours in rounds", true], ["4x", "Worlds", false], ["2", "Top 2 finishes at Regionals/SPEs", false], ["6", "Regional Top 8s", false], ["272-163-71", "lifetime record", false], ["58.4%", "match-point rate", false]];
 export default function App() {
   return (
     <Page title="Zelda Zhou" summary="Pokemon TCG Juniors. 4x Worlds. SPE Champion. @pokemonzeldaz" width="wide" palette={["#E3350D", "#FFCB05", "#3B6CB7"]}>
-      <div class="tiles">{TILES.map((t) => <div class={"tile" + (t[2] ? " key" : "")}><div class={"tv" + (t[0].length > 6 ? " sm" : "")}>{t[0]}</div><div class="tl">{t[1]}</div></div>)}</div>
+      <Section heading="Photo gallery">
+        <PhotoGallery />
+      </Section>
       <Section heading="Where she has played" caption="40 cities, 11 countries plus Puerto Rico.">
         <WorldMap />
       </Section>
       <Section heading="Trophy case">
         <Pics list={TROPHIES} cls="trophies" />
-      </Section>
-      <Section heading="Photo gallery">
-        <PhotoGallery />
       </Section>
       <Section heading="Friends along the way">
         <Pics list={FRIENDS} cls="friends" />
@@ -399,8 +398,8 @@ export default function App() {
       <Section heading="Highlights">
         <Table columns={["Event", "Result", "Record", "Deck"]} rows={EVENTS.filter((e: Ev) => e.tag && e.tag !== "First Regional" && e.tag !== "First IC").map((e: Ev) => [e.date + " " + e.name, e.tag + " (" + e.place + ")", e.rec, e.deck])} />
       </Section>
-      <Section heading="Championship Points" caption="Official Junior leaderboard, updated Oct 29, 2026. NA = US & Canada.">
-        <Table columns={["Season", "CP", "NA rank", "Global rank"]} rows={[["2027 (in progress)", "574", "19", "27"], ["2026", "1360", "18", "43"], ["2025", "1655", "9", "14"], ["2024", "970", "25", "45"], ["2023", "270", "50", "104"]]} />
+      <Section heading="Championship Points" caption="Official Junior leaderboard, updated Dec 15, 2026. NA = US & Canada.">
+        <Table columns={["Season", "CP", "NA rank", "Global rank"]} rows={[["2027 (in progress)", "929", "14", "27"], ["2026", "1360", "18", "43"], ["2025", "1655", "9", "14"], ["2024", "970", "25", "45"], ["2023", "270", "50", "104"]]} />
       </Section>
       <Section heading="Decks she's played">
         <DeckGallery />
