@@ -380,17 +380,17 @@ function Pics(p: { list: [string, string, string][]; cls: string }) {
 export default function App() {
   return (
     <Page title="Zelda Zhou" summary="Pokemon TCG Juniors. 4x Worlds. SPE Champion. @pokemonzeldaz" width="wide" palette={["#E3350D", "#FFCB05", "#3B6CB7"]}>
-      <Section heading="Photo gallery">
-        <PhotoGallery />
-      </Section>
-      <Section heading="Where she has played" caption="40 cities, 11 countries plus Puerto Rico.">
-        <WorldMap />
-      </Section>
       <Section heading="Trophy case">
         <Pics list={TROPHIES} cls="trophies" />
       </Section>
+      <Section heading="Photo gallery">
+        <PhotoGallery />
+      </Section>
       <Section heading="Friends along the way">
         <Pics list={FRIENDS} cls="friends" />
+      </Section>
+      <Section heading="Where she has played" caption="40 cities, 11 countries plus Puerto Rico.">
+        <WorldMap />
       </Section>
       <Section heading="Her progress" caption="How far up the Juniors field she finished at each event.">
         <ProgressChart />
