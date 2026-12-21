@@ -1,4 +1,4 @@
-import { useState as us, useEffect } from "preact/hooks";
+import { useState as us, useEffect, useRef } from "preact/hooks";
 export const useState = us;
 const T = {
   bg: { base: "#FFFDF8", elevated: "#FFFFFF", subtle: "#F6F1E7" },
@@ -29,8 +29,45 @@ function Lightbox() {
     </div>
   );
 }
+
+const TCG_TEXT = "The Pokemon Trading Card Game (Pokemon TCG) is a one-versus-one strategy game, played with a deck of 60 cards. It is often compared to a blend of chess (strategic thinking and planning multiple moves in advance), and poker (imperfect information and constant probability assessment). Players construct their own customized 60 card deck to outmaneuver an opponent. Pokemon TCG tournaments are organized through an official circuit of local, regional, and world championships, overseen by The Pokemon Company International.";
+function TcgInfo() {
+  const [open, setOpen] = us(false);
+  const [pinned, setPinned] = us(false);
+  const wrap = useRef<HTMLDivElement>(null);
+  const btn = useRef<HTMLButtonElement>(null);
+  const timer = useRef<any>(null);
+  const suppress = useRef(false);
+  const cancel = () => { if (timer.current) { clearTimeout(timer.current); timer.current = null; } };
+  const close = () => { cancel(); setOpen(false); setPinned(false); };
+  useEffect(() => {
+    const out = (e: Event) => { if (wrap.current && !wrap.current.contains(e.target as Node)) close(); };
+    const key = (e: KeyboardEvent) => { if (e.key === "Escape") { close(); if (btn.current && wrap.current && wrap.current.contains(document.activeElement)) btn.current.focus({ preventScroll: true }); } };
+    document.addEventListener("pointerdown", out);
+    document.addEventListener("keydown", key);
+    return () => { document.removeEventListener("pointerdown", out); document.removeEventListener("keydown", key); cancel(); };
+  }, []);
+  const enter = (e: any) => { if (e.pointerType && e.pointerType !== "mouse") return; cancel(); if (!suppress.current) setOpen(true); };
+  const leave = (e: any) => { if (e.pointerType && e.pointerType !== "mouse") return; suppress.current = false; cancel(); if (!pinned) timer.current = setTimeout(() => setOpen(false), 150); };
+  const toggle = (e: any) => { cancel(); if (open && (pinned || (e && e.detail === 0))) { close(); suppress.current = true; } else { setOpen(true); setPinned(true); } };
+  return (
+    <div class="tcginfo" ref={wrap} onPointerEnter={enter} onPointerLeave={leave}>
+      <button type="button" ref={btn} class="tcgbtn" aria-expanded={open ? "true" : "false"} aria-controls="tcg-info" onClick={(e: any) => toggle(e)}
+        onFocus={(e: any) => { try { if (e.currentTarget.matches(":focus-visible")) setOpen(true); } catch (_) {} }}
+        onBlur={(e: any) => { if (!pinned && !(wrap.current && e.relatedTarget && wrap.current.contains(e.relatedTarget))) setOpen(false); }}>
+        <span class="tcgq" aria-hidden="true">?</span>What is Pokemon TCG?
+      </button>
+      <div class="tcgpopwrap" hidden={!open}>
+        <div class="tcgpop" id="tcg-info" role="dialog" aria-labelledby="tcg-info-title">
+          <div class="tcgpophead"><b id="tcg-info-title">What is Pokemon TCG?</b><button type="button" class="tcgclose" aria-label="Close" onClick={() => { close(); btn.current && btn.current.focus({ preventScroll: true }); }}>{"\u00d7"}</button></div>
+          <p>{TCG_TEXT}</p>
+        </div>
+      </div>
+    </div>
+  );
+}
 export function Page(p: any) {
-  return (<div class="page"><header class="hero"><h1>{p.title}</h1><p>{p.summary}</p></header>{p.children}<Lightbox /></div>);
+  return (<div class="page"><header class="hero"><h1>{p.title}</h1><p>{p.summary}</p><TcgInfo /></header>{p.children}<Lightbox /></div>);
 }
 export function Section(p: any) {
   return (<section><h2>{p.heading}</h2>{p.caption ? <p class="cap">{p.caption}</p> : null}{p.children}</section>);
